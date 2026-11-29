@@ -4,7 +4,7 @@ Tags: woocommerce, checkout, fees, surcharge, payment fee
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.1.2
+Stable tag: 1.1.12
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -13,18 +13,18 @@ Add fixed or percentage fees to the WooCommerce cart and checkout.
 
 == Description ==
 
-Krompago lets you add one or more fees to the WooCommerce cart and checkout. Each fee is either a fixed amount or a percentage of the cart subtotal.
+Krompago lets you add one or more fees to the WooCommerce cart and checkout. Each fee is either a fixed amount or a percentage of the product subtotal including product tax.
 
 Fees are added through the WooCommerce fees API, so they appear in the cart totals, on the checkout page, and on the saved order, the same way shipping or tax does. The cart and checkout blocks and HPOS are both supported.
 
-The code lives at [github.com/wppoland/plogins-surcharge](https://github.com/wppoland/plogins-surcharge) if you want to read it, report a bug, or suggest a fee type.
+The code lives at [github.com/wppoland/krompago](https://github.com/wppoland/krompago) if you want to read it, report a bug, or suggest a fee type.
 
 = Documentation and links =
 
-* **Documentation**: [plogins.com/plogins-surcharge/docs/](https://plogins.com/plogins-surcharge/docs/)
-* **Plugin page**: [plogins.com/plogins-surcharge/](https://plogins.com/plogins-surcharge/)
-* **Source code**: [github.com/wppoland/plogins-surcharge](https://github.com/wppoland/plogins-surcharge)
-* **Bug reports and feature requests**: [github.com/wppoland/plogins-surcharge/issues](https://github.com/wppoland/plogins-surcharge/issues)
+* **Documentation**: [plogins.com/krompago/docs/](https://plogins.com/krompago/docs/)
+* **Plugin page**: [plogins.com/krompago/](https://plogins.com/krompago/)
+* **Source code**: [github.com/wppoland/krompago](https://github.com/wppoland/krompago)
+* **Bug reports and feature requests**: [github.com/wppoland/krompago/issues](https://github.com/wppoland/krompago/issues)
 
 
 = What it does =
@@ -35,6 +35,32 @@ The code lives at [github.com/wppoland/plogins-surcharge](https://github.com/wpp
 * Enable or disable individual fees, so you can keep a fee configured but inactive.
 * Manage it all from one settings screen under WooCommerce > Surcharge.
 * No external services, no account, no tracking.
+
+== Krompago Pro ==
+
+Krompago Pro is a separate paid plugin that extends Krompago.
+
+Included in Krompago:
+
+* Fixed and percentage fees
+* Multiple fees at once
+* Per-fee enable
+* Custom receipt label
+* Taxable fees
+
+Krompago Pro adds:
+
+* Fee-exempt roles
+* Tiered fees
+* Per-product and per-category fees
+* Schedule windows
+* Per-fee reporting
+
+The free edition is not a trial and its features stay available without a time limit.
+
+* **Krompago Pro** - [plogins.com/krompago-pro/](https://plogins.com/krompago-pro/)
+* **Compare editions and pricing** - [plogins.com/krompago-pro/pricing/](https://plogins.com/krompago-pro/pricing/)
+* **PRO documentation** - [plogins.com/krompago-pro/docs/](https://plogins.com/krompago-pro/docs/)
 
 == Installation ==
 
@@ -71,9 +97,9 @@ Yes. This plugin is compatible with WordPress Multisite. Network activate it or 
 
 == Screenshots ==
 
-1. On the storefront.
-2. Settings in the WordPress admin.
-3. On a mobile device.
+1. A checkout fee line in the cart totals.
+2. Settings under WooCommerce > Surcharge: fee label, type and amount.
+3. The fee in the cart on a phone.
 == External Services ==
 
 Krompago does not connect to any external service. It calls no remote APIs, loads no third-party scripts, fonts, or trackers, and sends nothing off your site. Its only stylesheet and script are served from the plugin folder and loaded just on the WooCommerce > Surcharge admin screen.
@@ -85,6 +111,36 @@ All data stays in your own database: your fee rows and the master switch are kep
 Krompago is fully translatable and ships the `krompago.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
 == Changelog ==
+
+= 1.1.12 =
+* Removed an unused field from the PRO notice config that still carried old release wording.
+
+= 1.1.11 =
+* PRO notice on the settings screen: cards corrected to what the PRO plugin does, and plainer wording.
+
+= 1.1.10 =
+* Translations: German, Spanish and Polish catalogues now carry the two updated fee help strings.
+
+= 1.1.9 =
+* Fee settings: the percentage help now says the base is the product subtotal including product tax, which is what the fee has always used.
+
+= 1.1.8 =
+* Plugins list shows a shortcut to the settings screen.
+
+= 1.1.7 =
+* Translations: Polish, German and Spanish cover the newest interface strings.
+
+= 1.1.6 =
+* Fixed: deleting the plugin on a multisite network now removes its settings from every site, not only the main one.
+
+= 1.1.5 =
+* The Dankon line under Ecosystem integrations links to the plugin search on the Add Plugins screen when Dankon is not installed.
+
+= 1.1.4 =
+* Settings: added an Ecosystem integrations card that says whether Dankon - Tips and Gratuity for WooCommerce is active.
+
+= 1.1.3 =
+* Links point at the new plogins.com address and the renamed GitHub repository.
 
 = 1.1.2 =
 * The upgrade notice's "Coming soon" and "Get notified" labels are English source strings for every language; Polish sites used to get their own Polish source text, which translators in other languages then saw untranslated.

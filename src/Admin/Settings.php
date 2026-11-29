@@ -36,9 +36,21 @@ final class Settings implements HasHooks
     public function registerHooks(): void
     {
         add_action('admin_menu', [$this, 'addMenuPage']);
+        add_filter('plugin_action_links_' . plugin_basename(\Surcharge\PLUGIN_FILE), [$this, 'actionLinks']);
         add_action('admin_init', [$this, 'registerSettings']);
         add_action('admin_enqueue_scripts', [$this, 'enqueueAssets']);
         $this->proUpsell()->registerHooks();
+    }
+
+    /**
+     * @param array<int|string, string> $links
+     * @return array<int|string, string>
+     */
+    public function actionLinks(array $links): array
+    {
+        array_unshift($links, sprintf('<a href="%s">%s</a>', esc_url(admin_url('admin.php?page=' . self::PAGE)), esc_html__('Surcharge', 'krompago')));
+
+        return $links;
     }
 
     public function enqueueAssets(string $hook): void
@@ -173,6 +185,36 @@ final class Settings implements HasHooks
                     <?php $this->renderRowTemplate($option); ?>
                 </div>
 
+                <div class="surcharge-admin__card">
+                    <div class="surcharge-admin__card-head">
+                        <h2><?php esc_html_e('Ecosystem integrations', 'krompago'); ?></h2>
+                    </div>
+                    <table class="form-table" role="presentation">
+                        <tbody>
+                            <tr>
+                                <th scope="row"><?php esc_html_e('Dankon (Tips and Gratuity)', 'krompago'); ?></th>
+                                <td>
+                                    <?php if (class_exists('\Tipping\Plugin')) : ?>
+                                        <p class="description" style="color:#007017;font-weight:600;">
+                                            <?php esc_html_e('Dankon is active. Its tip and your fees are added as separate cart fees, and percentage fees are worked out on the cart subtotal, not on the tip.', 'krompago'); ?>
+                                        </p>
+                                    <?php else : ?>
+                                        <p class="description">
+                                            <?php
+                                            printf(
+                                                /* translators: %s: partner plugin name, linked to its search on the Add Plugins screen. */
+                                                esc_html__('Install %s to let customers add a tip at checkout.', 'krompago'),
+                                                '<a href="' . esc_url(admin_url('plugin-install.php?s=' . rawurlencode('Dankon - Tips and Gratuity for WooCommerce') . '&tab=search&type=term')) . '">' . esc_html('Dankon - Tips and Gratuity for WooCommerce') . '</a>'
+                                            );
+                                            ?>
+                                        </p>
+                                    <?php endif; ?>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
                 <?php submit_button(); ?>
             </form>
 
@@ -211,7 +253,7 @@ final class Settings implements HasHooks
                         <option value="fixed" <?php selected($type, Fee::TYPE_FIXED); ?>><?php esc_html_e('Fixed amount', 'krompago'); ?></option>
                         <option value="percent" <?php selected($type, Fee::TYPE_PERCENT); ?>><?php esc_html_e('Percentage of cart', 'krompago'); ?></option>
                     </select>
-                    <span id="<?php echo esc_attr($uid . '-type-help'); ?>" class="surcharge-fee__help"><?php esc_html_e('Fixed adds the same amount every order. Percentage scales with the cart subtotal.', 'krompago'); ?></span>
+                    <span id="<?php echo esc_attr($uid . '-type-help'); ?>" class="surcharge-fee__help"><?php esc_html_e('Fixed adds the same amount every order. Percentage scales with the product subtotal including product tax.', 'krompago'); ?></span>
                 </p>
 
                 <p class="surcharge-fee__field">
@@ -219,7 +261,7 @@ final class Settings implements HasHooks
                     <input type="number" step="0.01" min="0" id="<?php echo esc_attr($uid . '-amount'); ?>" name="<?php echo esc_attr($base . '[amount]'); ?>" value="<?php echo esc_attr($amount); ?>" class="small-text surcharge-fee__amount" aria-describedby="<?php echo esc_attr($uid . '-amount-help'); ?>" />
                     <span id="<?php echo esc_attr($uid . '-amount-help'); ?>" class="surcharge-fee__help">
                         <span class="surcharge-fee__help-for-fixed"><?php esc_html_e('Charged in your store currency, e.g. 3.50.', 'krompago'); ?></span>
-                        <span class="surcharge-fee__help-for-percent"><?php esc_html_e('A percentage from 0 to 100, e.g. 2.5 adds 2.5% of the subtotal.', 'krompago'); ?></span>
+                        <span class="surcharge-fee__help-for-percent"><?php esc_html_e('A percentage from 0 to 100, e.g. 2.5 adds 2.5% of the product subtotal including product tax.', 'krompago'); ?></span>
                     </span>
                 </p>
 
