@@ -113,7 +113,10 @@ Krompago is fully translatable and ships the `krompago.pot` template. Translatio
 
 == Changelog ==
 
-= 1.1.13 = * Readme: link to the Krompago Pro page.  = 1.1.12 =
+= 1.1.13 =
+* Readme: link to the Krompago Pro page.
+
+= 1.1.12 =
 * Removed an unused field from the PRO notice config that still carried old release wording.
 
 = 1.1.11 =
