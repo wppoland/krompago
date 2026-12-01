@@ -4,7 +4,7 @@ Tags: woocommerce, checkout, fees, surcharge, payment fee
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.1.12
+Stable tag: 1.1.13
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -25,6 +25,7 @@ The code lives at [github.com/wppoland/krompago](https://github.com/wppoland/kro
 * **Plugin page**: [plogins.com/krompago/](https://plogins.com/krompago/)
 * **Source code**: [github.com/wppoland/krompago](https://github.com/wppoland/krompago)
 * **Bug reports and feature requests**: [github.com/wppoland/krompago/issues](https://github.com/wppoland/krompago/issues)
+* **Krompago Pro**: [plogins.com/krompago-pro/](https://plogins.com/krompago-pro/)
 
 
 = What it does =
@@ -112,7 +113,7 @@ Krompago is fully translatable and ships the `krompago.pot` template. Translatio
 
 == Changelog ==
 
-= 1.1.12 =
+= 1.1.13 = * Readme: link to the Krompago Pro page.  = 1.1.12 =
 * Removed an unused field from the PRO notice config that still carried old release wording.
 
 = 1.1.11 =
