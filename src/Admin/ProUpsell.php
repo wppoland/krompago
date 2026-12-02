@@ -64,9 +64,33 @@ final class ProUpsell
         return (bool) apply_filters('surcharge/show_pro_cta', true) && $this->features() !== [];
     }
 
+    /**
+     * The pricing page in the admin's language when plogins.com publishes one,
+     * tagged so the store can tell a visit came from this settings screen.
+     */
+    private function trackedUrl(string $url): string
+    {
+        $d    = $this->data();
+        $lang = substr((string) get_user_locale(), 0, 2);
+        if (in_array($lang, (array) ($d['locales'] ?? []), true)) {
+            $url = (string) preg_replace('#^https://plogins\.com/#', 'https://plogins.com/' . $lang . '/', $url);
+        }
+        if (empty($d['campaign'])) {
+            return $url;
+        }
+        return add_query_arg(
+            [
+                'utm_source'   => 'wp-admin',
+                'utm_medium'   => 'plugin',
+                'utm_campaign' => (string) $d['campaign'],
+            ],
+            $url
+        );
+    }
+
     private function url(): string
     {
-        $default = (string) ($this->data()['url'] ?? 'https://plogins.com/krompago-pro/');
+        $default = $this->trackedUrl((string) ($this->data()['url'] ?? 'https://plogins.com/krompago-pro/pricing/'));
         /**
          * Filters the URL the PRO call-to-action buttons point at.
          *
