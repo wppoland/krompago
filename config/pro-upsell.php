@@ -12,6 +12,8 @@ defined('ABSPATH') || exit;
 return [
     'name'       => 'Krompago Pro',
     'url'        => 'https://plogins.com/krompago-pro/pricing/',
+    'campaign'   => 'krompago',
+    'locales'    => ['pl', 'de', 'es'],
     'sellable'   => true,
     'price_from' => 29,
     'currency'   => 'EUR',
