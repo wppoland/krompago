@@ -1,6 +1,6 @@
 === Krompago - Checkout Fees for WooCommerce ===
 Contributors: motylanogha
-Tags: woocommerce, checkout, fees, surcharge, payment fee
+Tags: payment fee, surcharge, extra fees, checkout fees, fees
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
