@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Surcharge - Checkout Fees for WooCommerce 0.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/krompago\n"
-"POT-Creation-Date: 2026-11-28T10:49:51+00:00\n"
+"POT-Creation-Date: 2026-12-04T13:50:15+00:00\n"
 "PO-Revision-Date: 2026-06-18T14:25:09+00:00\n"
 "Last-Translator: motylanogha <szatkowski.mariusz@gmail.com>\n"
 "Language-Team: German <de@li.org>\n"
@@ -260,6 +260,12 @@ msgstr ""
 #: src/Admin/Settings.php:296
 msgid "Remove fee"
 msgstr "Gebühr entfernen"
+
+#. translators: %s: link to the privacy notice
+#: src/Admin/Settings.php:368
+#, php-format
+msgid "What this plugin stores and sends is described at %s."
+msgstr ""
 
 #~ msgid ""
 #~ "Fixed adds the same amount every order. Percentage scales with the cart "

@@ -111,6 +111,12 @@ All data stays in your own database: your fee rows and the master switch are kep
 
 Krompago is fully translatable and ships the `krompago.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
+== Privacy ==
+
+Krompago stores its fee rules in your WordPress database; it stores no visitor or customer data, sets no cookies and sends nothing off-site.
+
+Full details: [plogins.com/krompago/privacy/](https://plogins.com/krompago/privacy/)
+
 == Changelog ==
 
 = 1.1.14 =
