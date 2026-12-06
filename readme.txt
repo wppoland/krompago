@@ -4,7 +4,7 @@ Tags: payment fee, surcharge, extra fees, checkout fees, fees
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.1.14
+Stable tag: 1.1.15
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -118,6 +118,9 @@ Krompago stores its fee rules in your WordPress database; it stores no visitor o
 Full details: [plogins.com/krompago/privacy/](https://plogins.com/krompago/privacy/)
 
 == Changelog ==
+
+= 1.1.15 =
+* Privacy: a Privacy section in this readme and a suggested text for Settings > Privacy that links to the Krompago privacy notice.
 
 = 1.1.14 =
 * Settings screen: a dismissible note on what Krompago Pro adds, with a link to its pricing page in your admin language.
