@@ -37,6 +37,8 @@ The code lives at [github.com/wppoland/krompago](https://github.com/wppoland/kro
 * Manage it all from one settings screen under WooCommerce > Surcharge.
 * No external services, no account, no tracking.
 
+Reporting a security issue: email security@wppoland.com, and under our [coordinated disclosure policy](https://plogins.com/security/) we acknowledge reports within 72 hours, assess within 5 working days, and aim to patch or withdraw a confirmed critical issue within 7 days. Security updates are provided for 5 years from the release of each major version.
+
 == Krompago Pro ==
 
 Krompago Pro is a separate paid plugin that extends Krompago.
